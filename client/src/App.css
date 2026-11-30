@@ -42,8 +42,29 @@
   --cell-padding: 10px;
 }
 
-/* ---------- Existing styles (now using the variables) ---------- */
-.app { width: 900px; margin: 20px; font-family: Inter, system-ui, sans-serif; color: var(--text); }
+/* ---------- Page (stage 3) ---------- */
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--page-padding);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.app h1 {
+  margin: 0 0 var(--section-gap);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* ---------- Existing styles (restyled in later stages) ---------- */
 .task-input { width: 300px; }
 .filters button.active { font-weight: bold; }
 .task-table { width: 900px; border-collapse: collapse; }
