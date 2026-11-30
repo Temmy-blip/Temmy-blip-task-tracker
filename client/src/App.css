@@ -1,0 +1,9 @@
+.app { width: 900px; margin: 20px; font-family: "Times New Roman"; }
+.task-input { width: 300px; }
+.filters button.active { font-weight: bold; }
+.task-table { width: 900px; border-collapse: collapse; }
+.task-table th, .task-table td { border: 1px solid black; padding: 4px; }
+.done-text { text-decoration: line-through; }
+.priority.high { color: red; }
+.priority.medium { color: orange; }
+.priority.low { color: green; }

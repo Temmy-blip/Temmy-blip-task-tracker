@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import "./App.css";
 
 export default function App() {
   const [tasks, setTasks] = useState([]);
@@ -32,6 +33,8 @@ export default function App() {
   }
 
   function toggleDone(t) {
+    // Send a PUT request to update this task in the database.
+    // Preserve the existing title, priority, and due date, but reverse its done value.
     fetch("/api/tasks/" + t.id, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -67,12 +70,12 @@ export default function App() {
   if (filter === "done") shown = tasks.filter((t) => t.done);
   const remaining = tasks.filter((t) => !t.done).length;
 
-  return (
-    <div style={{ width: 900, margin: 20, fontFamily: "Times New Roman" }}>
+    return (
+    <div className="app">
       <h1>Task Tracker</h1>
 
       <form onSubmit={addTask}>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Task" style={{ width: 300 }} />
+        <input className="task-input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Task" />
         <select value={priority} onChange={(e) => setPriority(e.target.value)}>
           <option value="low">low</option>
           <option value="medium">medium</option>
@@ -82,15 +85,15 @@ export default function App() {
         <button type="submit">Add</button>
       </form>
 
-      <p>
+      <p className="filters">
         Show:{" "}
-        <button onClick={() => setFilter("all")} style={{ fontWeight: filter === "all" ? "bold" : "normal" }}>All</button>
-        <button onClick={() => setFilter("active")} style={{ fontWeight: filter === "active" ? "bold" : "normal" }}>Active</button>
-        <button onClick={() => setFilter("done")} style={{ fontWeight: filter === "done" ? "bold" : "normal" }}>Done</button>
+        <button className={filter === "all" ? "active" : ""} onClick={() => setFilter("all")}>All</button>
+        <button className={filter === "active" ? "active" : ""} onClick={() => setFilter("active")}>Active</button>
+        <button className={filter === "done" ? "active" : ""} onClick={() => setFilter("done")}>Done</button>
         {" "}{remaining} left
       </p>
 
-      <table border="1" cellPadding="4" style={{ width: 900, borderCollapse: "collapse" }}>
+      <table className="task-table">
         <thead>
           <tr>
             <th>Done</th>
@@ -104,7 +107,7 @@ export default function App() {
           {shown.map((t) => (
             <tr key={t.id}>
               <td><input type="checkbox" checked={!!t.done} onChange={() => toggleDone(t)} /></td>
-              <td style={{ textDecoration: t.done ? "line-through" : "none" }}>
+              <td className={t.done ? "done-text" : ""}>
                 {editingId === t.id ? (
                   <span>
                     <input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} />
@@ -115,7 +118,7 @@ export default function App() {
                   t.title
                 )}
               </td>
-              <td style={{ color: t.priority === "high" ? "red" : t.priority === "medium" ? "orange" : "green" }}>{t.priority}</td>
+              <td className={"priority " + t.priority}>{t.priority}</td>
               <td>{t.due_date}</td>
               <td>
                 <button onClick={() => { setEditingId(t.id); setEditTitle(t.title); }}>Edit</button>
