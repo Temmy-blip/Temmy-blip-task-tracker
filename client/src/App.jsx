@@ -9,6 +9,7 @@ export default function App() {
   const [filter, setFilter] = useState("all");
   const [editingId, setEditingId] = useState(null);
   const [editTitle, setEditTitle] = useState("");
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
 
   useEffect(() => {
     fetch("/api/tasks")
@@ -62,6 +63,7 @@ export default function App() {
   function deleteTask(id) {
     fetch("/api/tasks/" + id, { method: "DELETE" }).then(() => {
       setTasks(tasks.filter((x) => x.id !== id));
+      setConfirmDeleteId(null);
     });
   }
 
@@ -126,35 +128,83 @@ export default function App() {
             </tr>
           </thead>
           <tbody>
-            {shown.map((t) => (
-              <tr key={t.id} className={t.done ? "done-row" : ""}>
-                <td>
-                  {editingId === t.id ? (
-                    <span>
-                      <input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} />
-                      <button onClick={() => saveEdit(t)}>Save</button>
-                      <button onClick={() => setEditingId(null)}>Cancel</button>
-                    </span>
+            {shown.map((t) => {
+              const isEditing = editingId === t.id;
+              const isConfirming = confirmDeleteId === t.id;
+
+              let rowClass = "";
+              if (isEditing) rowClass = "edit-row";
+              else if (isConfirming) rowClass = "delete-row";
+              else if (t.done) rowClass = "done-row";
+
+              return (
+                <tr key={t.id} className={rowClass}>
+                  <td>
+                    {isEditing ? (
+                      <input
+                        className="edit-input"
+                        value={editTitle}
+                        onChange={(e) => setEditTitle(e.target.value)}
+                      />
+                    ) : (
+                      t.title
+                    )}
+                  </td>
+                  <td className={"priority " + t.priority}>{t.priority}</td>
+                  <td>{t.due_date}</td>
+
+                  {isConfirming ? (
+                    <td colSpan="2">
+                      <div className="actions">
+                        <span className="confirm-text">Delete?</span>
+                        <button className="btn-danger" onClick={() => deleteTask(t.id)}>Yes</button>
+                        <button onClick={() => setConfirmDeleteId(null)}>No</button>
+                      </div>
+                    </td>
                   ) : (
-                    t.title
+                    <>
+                      <td>
+                        <span className={"badge " + (t.done ? "badge-done" : "badge-pending")}>
+                          {t.done ? "Completed" : "Pending"}
+                        </span>
+                      </td>
+                      <td>
+                        {isEditing ? (
+                          <div className="actions">
+                            <button className="btn-primary" onClick={() => saveEdit(t)}>Save</button>
+                            <button onClick={() => setEditingId(null)}>Cancel</button>
+                          </div>
+                        ) : (
+                          <div className="actions">
+                            <button
+                              onClick={() => {
+                                setConfirmDeleteId(null);
+                                setEditingId(t.id);
+                                setEditTitle(t.title);
+                              }}
+                            >
+                              Edit
+                            </button>
+                            <button onClick={() => toggleDone(t)}>
+                              {t.done ? "Reopen" : "Complete"}
+                            </button>
+                            <button
+                              className="btn-delete"
+                              onClick={() => {
+                                setEditingId(null);
+                                setConfirmDeleteId(t.id);
+                              }}
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        )}
+                      </td>
+                    </>
                   )}
-                </td>
-                <td className={"priority " + t.priority}>{t.priority}</td>
-                <td>{t.due_date}</td>
-                <td>
-                  <span className={"badge " + (t.done ? "badge-done" : "badge-pending")}>
-                    {t.done ? "Completed" : "Pending"}
-                  </span>
-                </td>
-                <td>
-                  <div className="actions">
-                    <button onClick={() => { setEditingId(t.id); setEditTitle(t.title); }}>Edit</button>
-                    <button onClick={() => toggleDone(t)}>{t.done ? "Reopen" : "Complete"}</button>
-                    <button className="btn-delete" onClick={() => deleteTask(t.id)}>Delete</button>
-                  </div>
-                </td>
-              </tr>
-            ))}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
