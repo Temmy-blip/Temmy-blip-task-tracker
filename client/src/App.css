@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap");
 
 /* ---------- Design variables ---------- */
 :root {
@@ -6,10 +6,10 @@
   --surface: #ffffff;
   --text: #1e293b;
   --border: #e2e8f0;
-  --header-bg: #f1f5f9;
-  --header-text: #64748b;
+  --header-bg: #e2e8f0;
+  --header-text: #0f172a;
   --muted-text: #475569;
-  --accent: #4f46e5;
+  --accent: #0f172a;
 
   --high: #dc2626;
   --medium: #d97706;
@@ -20,6 +20,10 @@
   --done-bg: #dcfce7;
   --done-text: #166534;
 
+  --total-card-bg: #f1f5f9;
+  --total-card-border: #cbd5e1;
+  --total-text: #0f172a;
+
   --pending-card-bg: #fffbeb;
   --pending-card-border: #fde68a;
   --done-card-bg: #f0fdf4;
@@ -27,7 +31,7 @@
 
   --done-row-bg: #f8fafc;
   --done-row-text: #94a3b8;
-  --edit-row-bg: #f5f7ff;
+  --edit-row-bg: #f1f5f9;
   --delete-row-bg: #fef2f2;
   --delete-border: #fecaca;
 
@@ -49,9 +53,14 @@ body {
 }
 
 .app {
-  max-width: 900px;
+  max-width: 1600px;
+  height: 100vh;
+  height: 100dvh;
   margin: 0 auto;
   padding: var(--page-padding);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   font-family: Inter, system-ui, sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -64,6 +73,11 @@ body {
   font-weight: 500;
 }
 
+/* Keep every section its own size; only the table area shrinks and scrolls */
+.app > * {
+  flex-shrink: 0;
+}
+
 /* ---------- Summary cards ---------- */
 .summary {
   display: grid;
@@ -73,22 +87,25 @@ body {
 }
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--total-card-bg);
+  border: 1px solid var(--total-card-border);
   border-radius: var(--radius-lg);
-  padding: 10px 12px;
+  padding: 14px 20px;
 }
 
 .card-label {
   display: block;
-  margin-bottom: 2px;
-  font-size: 12px;
-  color: var(--header-text);
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--total-text);
 }
 
 .card-number {
-  font-size: 22px;
-  font-weight: 500;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--total-text);
 }
 
 .card-pending {
@@ -197,7 +214,12 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  overflow-x: auto;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.app > .table-wrap {
+  flex-shrink: 1;
 }
 
 .task-table {
@@ -206,6 +228,8 @@ body {
 }
 
 .task-table th {
+  position: sticky;
+  top: 0;
   padding: var(--cell-padding);
   text-align: left;
   font-weight: 500;
@@ -258,8 +282,22 @@ body {
   padding: 4px 10px;
   font-size: 13px;
 }
+/* Icon-only action buttons */
+.actions .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  color: var(--header-text);
+}
+.actions .icon-btn:hover {
+  background: var(--header-bg);
+}
 .app .btn-delete {
   color: var(--danger);
+}
+.app .btn-delete:hover {
+  background: var(--delete-row-bg);
 }
 
 /* Edit row */
