@@ -70,64 +70,70 @@ export default function App() {
   if (filter === "done") shown = tasks.filter((t) => t.done);
   const remaining = tasks.filter((t) => !t.done).length;
 
-    return (
+  return (
     <div className="app">
-      <h1>Task Tracker</h1>
+      <h1>Task tracker</h1>
 
-      <form onSubmit={addTask}>
-        <input className="task-input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Task" />
+      <form className="add-form" onSubmit={addTask}>
+        <input
+          className="task-input"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Add a task"
+        />
         <select value={priority} onChange={(e) => setPriority(e.target.value)}>
           <option value="low">low</option>
           <option value="medium">medium</option>
           <option value="high">high</option>
         </select>
         <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
-        <button type="submit">Add</button>
+        <button type="submit" className="btn-primary">Add</button>
       </form>
 
-      <p className="filters">
-        Show:{" "}
+      <div className="filters">
         <button className={filter === "all" ? "active" : ""} onClick={() => setFilter("all")}>All</button>
         <button className={filter === "active" ? "active" : ""} onClick={() => setFilter("active")}>Active</button>
         <button className={filter === "done" ? "active" : ""} onClick={() => setFilter("done")}>Done</button>
-        {" "}{remaining} left
-      </p>
+        <span>{remaining} left</span>
+      </div>
 
-      <table className="task-table">
-        <thead>
-          <tr>
-            <th>Done</th>
-            <th>Task</th>
-            <th>Priority</th>
-            <th>Due</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {shown.map((t) => (
-            <tr key={t.id}>
-              <td><input type="checkbox" checked={!!t.done} onChange={() => toggleDone(t)} /></td>
-              <td className={t.done ? "done-text" : ""}>
-                {editingId === t.id ? (
-                  <span>
-                    <input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} />
-                    <button onClick={() => saveEdit(t)}>Save</button>
-                    <button onClick={() => setEditingId(null)}>Cancel</button>
-                  </span>
-                ) : (
-                  t.title
-                )}
-              </td>
-              <td className={"priority " + t.priority}>{t.priority}</td>
-              <td>{t.due_date}</td>
-              <td>
-                <button onClick={() => { setEditingId(t.id); setEditTitle(t.title); }}>Edit</button>
-                <button onClick={() => deleteTask(t.id)}>Delete</button>
-              </td>
+      <div className="table-wrap">
+        <table className="task-table">
+          <thead>
+            <tr>
+              <th>Done</th>
+              <th>Task</th>
+              <th>Priority</th>
+              <th>Due</th>
+              <th>Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {shown.map((t) => (
+              <tr key={t.id}>
+                <td><input type="checkbox" checked={!!t.done} onChange={() => toggleDone(t)} /></td>
+                <td className={t.done ? "done-text" : ""}>
+                  {editingId === t.id ? (
+                    <span>
+                      <input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} />
+                      <button onClick={() => saveEdit(t)}>Save</button>
+                      <button onClick={() => setEditingId(null)}>Cancel</button>
+                    </span>
+                  ) : (
+                    t.title
+                  )}
+                </td>
+                <td className={"priority " + t.priority}>{t.priority}</td>
+                <td>{t.due_date}</td>
+                <td>
+                  <button onClick={() => { setEditingId(t.id); setEditTitle(t.title); }}>Edit</button>
+                  <button onClick={() => deleteTask(t.id)}>Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
