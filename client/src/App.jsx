@@ -101,18 +101,17 @@ export default function App() {
         <table className="task-table">
           <thead>
             <tr>
-              <th>Done</th>
               <th>Task</th>
               <th>Priority</th>
               <th>Due</th>
+              <th>Status</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
             {shown.map((t) => (
-              <tr key={t.id}>
-                <td><input type="checkbox" checked={!!t.done} onChange={() => toggleDone(t)} /></td>
-                <td className={t.done ? "done-text" : ""}>
+              <tr key={t.id} className={t.done ? "done-row" : ""}>
+                <td>
                   {editingId === t.id ? (
                     <span>
                       <input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} />
@@ -126,8 +125,16 @@ export default function App() {
                 <td className={"priority " + t.priority}>{t.priority}</td>
                 <td>{t.due_date}</td>
                 <td>
-                  <button onClick={() => { setEditingId(t.id); setEditTitle(t.title); }}>Edit</button>
-                  <button onClick={() => deleteTask(t.id)}>Delete</button>
+                  <span className={"badge " + (t.done ? "badge-done" : "badge-pending")}>
+                    {t.done ? "Completed" : "Pending"}
+                  </span>
+                </td>
+                <td>
+                  <div className="actions">
+                    <button onClick={() => { setEditingId(t.id); setEditTitle(t.title); }}>Edit</button>
+                    <button onClick={() => toggleDone(t)}>{t.done ? "Reopen" : "Complete"}</button>
+                    <button className="btn-delete" onClick={() => deleteTask(t.id)}>Delete</button>
+                  </div>
                 </td>
               </tr>
             ))}

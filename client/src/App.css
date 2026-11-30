@@ -173,8 +173,45 @@ body {
   vertical-align: middle;
 }
 
-.done-text { text-decoration: line-through; }
-
 .priority.high { color: var(--high); }
 .priority.medium { color: var(--medium); }
 .priority.low { color: var(--low); }
+
+/* Status badges */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.badge-pending {
+  background: var(--pending-bg);
+  color: var(--pending-text);
+}
+.badge-done {
+  background: var(--done-bg);
+  color: var(--done-text);
+}
+
+/* Completed row: greyed out, no strikethrough */
+.task-table tr.done-row td {
+  background: var(--done-row-bg);
+  color: var(--done-row-text);
+}
+.task-table tr.done-row .priority {
+  color: var(--done-row-text);
+}
+
+/* Action buttons inside the table */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.actions button {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+.app .btn-delete {
+  color: var(--danger);
+}
