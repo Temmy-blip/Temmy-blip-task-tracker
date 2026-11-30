@@ -64,6 +64,51 @@ body {
   font-weight: 500;
 }
 
+/* ---------- Summary cards ---------- */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--field-gap);
+  margin-bottom: var(--section-gap);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 10px 12px;
+}
+
+.card-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  color: var(--header-text);
+}
+
+.card-number {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.card-pending {
+  background: var(--pending-card-bg);
+  border-color: var(--pending-card-border);
+}
+.card-pending .card-label,
+.card-pending .card-number {
+  color: var(--pending-text);
+}
+
+.card-done {
+  background: var(--done-card-bg);
+  border-color: var(--done-card-border);
+}
+.card-done .card-label,
+.card-done .card-number {
+  color: var(--done-text);
+}
+
 /* ---------- Buttons and inputs ---------- */
 .app input:not([type="checkbox"]),
 .app select,
@@ -139,11 +184,6 @@ body {
   color: #ffffff;
   border-color: var(--accent);
   font-weight: 500;
-}
-
-.filters span {
-  margin-left: 6px;
-  color: var(--header-text);
 }
 
 /* ---------- Table ---------- */

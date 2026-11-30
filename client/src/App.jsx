@@ -68,11 +68,29 @@ export default function App() {
   let shown = tasks;
   if (filter === "active") shown = tasks.filter((t) => !t.done);
   if (filter === "done") shown = tasks.filter((t) => t.done);
-  const remaining = tasks.filter((t) => !t.done).length;
+
+  const total = tasks.length;
+  const pending = tasks.filter((t) => !t.done).length;
+  const completed = total - pending;
 
   return (
     <div className="app">
       <h1>Task tracker</h1>
+
+      <div className="summary">
+        <div className="card">
+          <span className="card-label">Total</span>
+          <span className="card-number">{total}</span>
+        </div>
+        <div className="card card-pending">
+          <span className="card-label">Pending</span>
+          <span className="card-number">{pending}</span>
+        </div>
+        <div className="card card-done">
+          <span className="card-label">Completed</span>
+          <span className="card-number">{completed}</span>
+        </div>
+      </div>
 
       <form className="add-form" onSubmit={addTask}>
         <input
@@ -94,7 +112,6 @@ export default function App() {
         <button className={filter === "all" ? "active" : ""} onClick={() => setFilter("all")}>All</button>
         <button className={filter === "active" ? "active" : ""} onClick={() => setFilter("active")}>Active</button>
         <button className={filter === "done" ? "active" : ""} onClick={() => setFilter("done")}>Done</button>
-        <span>{remaining} left</span>
       </div>
 
       <div className="table-wrap">
