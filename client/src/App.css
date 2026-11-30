@@ -1,9 +1,54 @@
-.app { width: 900px; margin: 20px; font-family: "Times New Roman"; }
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
+
+/* ---------- Design variables ---------- */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --border: #e2e8f0;
+  --header-bg: #f1f5f9;
+  --header-text: #64748b;
+  --muted-text: #475569;
+  --accent: #4f46e5;
+
+  --high: #dc2626;
+  --medium: #d97706;
+  --low: #16a34a;
+
+  --pending-bg: #fef3c7;
+  --pending-text: #92400e;
+  --done-bg: #dcfce7;
+  --done-text: #166534;
+
+  --pending-card-bg: #fffbeb;
+  --pending-card-border: #fde68a;
+  --done-card-bg: #f0fdf4;
+  --done-card-border: #bbf7d0;
+
+  --done-row-bg: #f8fafc;
+  --done-row-text: #94a3b8;
+  --edit-row-bg: #f5f7ff;
+  --delete-row-bg: #fef2f2;
+  --delete-border: #fecaca;
+
+  --danger: #dc2626;
+  --danger-text: #991b1b;
+
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --page-padding: 16px;
+  --section-gap: 14px;
+  --field-gap: 8px;
+  --cell-padding: 10px;
+}
+
+/* ---------- Existing styles (now using the variables) ---------- */
+.app { width: 900px; margin: 20px; font-family: Inter, system-ui, sans-serif; color: var(--text); }
 .task-input { width: 300px; }
 .filters button.active { font-weight: bold; }
 .task-table { width: 900px; border-collapse: collapse; }
 .task-table th, .task-table td { border: 1px solid black; padding: 4px; }
 .done-text { text-decoration: line-through; }
-.priority.high { color: red; }
-.priority.medium { color: orange; }
-.priority.low { color: green; }
+.priority.high { color: var(--high); }
+.priority.medium { color: var(--medium); }
+.priority.low { color: var(--low); }
